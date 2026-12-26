@@ -1,0 +1,25 @@
+Racing game production plan: GT-style simulation racer, vertical slice first
+
+This document sets the scope for a simulation racing game in the style of GT and Assetto Corsa: heavy cars, believable tyres and weight transfer, photographic lighting, and a career built on clean lap-by-lap feel. It is a plan to review, not a commitment to spend. The two decisions that change everything are listed at the end.
+
+The target is a vertical slice, not a full game. One circuit, one car class with three fictional cars, one race weekend format (practice, qualifying, a race against AI), and a replay. If the slice does not feel right to a sim racing player within about three months, the rest of the plan should not be funded.
+
+Engine and stack. Unreal Engine 5 is the realistic choice for the visual bar you described, because Lumen gives real-time global illumination, Nanite handles high-detail track scenery and Chaos Vehicles gives a starting point for wheel and suspension simulation. The vehicle model will be replaced with a custom tyre model (a Pacejka style magic formula, with load sensitivity and temperature later) tuned against real telemetry, not left at engine defaults. Check Epic's current licence terms before shipping, since royalty rules change and apply above a revenue threshold.
+
+Cars and brands. Real manufacturers and real car names require licences, and GT games pay for them. The slice should use fictional makes and models that are clearly original, so the art budget goes into quality rather than licence fees. Licensing can be added later if the game earns it. Real circuits have the same issue, so the slice uses a fictional circuit inspired by a real layout style, with an original name and original signage.
+
+Visual standard. Each car needs a hero model of around 300 to 500 thousand triangles for close-up views, with physically based paint including clearcoat and flake, carbon and glass materials, accurate panel gaps, and a damage layer added later. The circuit uses photogrammetry or scanned asphalt and kerb textures, with Lumen lighting, a time-of-day sun, and wet weather as a second pass. Target frame rate is 60 frames per second at 1440p on the reference PC, with 30 frames per second as the floor. Performance is measured, not assumed, and profiled with Unreal's own tools.
+
+Physics and feel. The car must behave predictably at the limit. Tyre force curves are tuned from published or measured data for a reference tyre, then adjusted by driving. Brake and throttle response, steering lock versus speed, and the handbrake slide are tuned with a wheel and pedals, not a keyboard. Telemetry overlays (speed, throttle, brake, steering, slip angles) are built early because they are the fastest way to find problems.
+
+Audio. Engine sounds are recorded or sourced from licensed libraries and layered by rpm and throttle, with tyre squeal driven by slip angle, gravel and kerb sounds from surface type, wind and crowd ambience, and a mix that ducks music during the race. Audio is roughly half of what makes a racer feel real, so it has its own milestone.
+
+Milestones. Month one covers blockout of the circuit, placeholder car, and the first physics pass with telemetry. Month two is tyre and handling tuning with a wheel. Month three delivers the hero car and the first real circuit art. Month four adds audio, the race interface, and replays. Month five builds the AI driver on a racing line with rubber-banding limited to a sane range, lap timing and results. Month six is polish, performance on the reference PC and a playtest with at least a dozen people who drive sims seriously.
+
+Team. A realistic slice needs one vehicle physics engineer, one environment artist, one car artist (or a commissioned studio), one sound designer, and one producer who owns the schedule and the playtests. A single person can prototype, but the visual and handling bar cannot be reached solo on this timeline.
+
+Budget items to price before committing. A hero car model from a commissioned artist, circuit art and scanned assets, audio recording or library licences, a wheel and pedal set for tuning, and the reference PC if the current machine falls short.
+
+Risks. Tyre tuning takes longer than planned, and it is the core of the genre. Real-world feel is hard to judge without sim racing players, so playtests are scheduled from month two. Generated 3D assets are fast but often fail on topology and licensing, and any use of generative tools needs a disclosure check before a Steam release. Sim racing is a crowded niche with a loyal audience that judges realism harshly, so the slice should be sold on feel rather than on the length of the content list.
+
+Decisions needed before funding. First, whether the reference PC meets the target, which needs a current high-end GPU. Second, whether the car and circuit are fictional for the slice (recommended) or licensed. Third, whether the budget goes to a commissioned hero car and circuit art, which is the single largest item and the one that most determines whether the result looks professional.
