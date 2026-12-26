@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Racing Slice</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0f14; overflow: hidden; font-family: "Trebuchet MS", "Segoe UI", sans-serif; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+  #hud { position: fixed; inset: 0; pointer-events: none; color: #f4f1ea; }
+  #speed { position: absolute; right: 4vw; bottom: 6vh; text-align: right; }
+  #speed .value { font-size: clamp(56px, 9vw, 120px); font-weight: 700; letter-spacing: -0.03em; line-height: 0.9; }
+  #speed .unit { font-size: clamp(14px, 2vw, 22px); letter-spacing: 0.3em; opacity: 0.7; }
+  #timing { position: absolute; left: 4vw; top: 4vh; font-variant-numeric: tabular-nums; }
+  #timing .label { font-size: 12px; letter-spacing: 0.3em; opacity: 0.6; text-transform: uppercase; }
+  #timing .clock { font-size: clamp(28px, 4vw, 44px); font-weight: 600; }
+  #timing .best { font-size: 16px; opacity: 0.8; margin-top: 6px; }
+  #help { position: absolute; left: 4vw; bottom: 4vh; font-size: 13px; opacity: 0.55; letter-spacing: 0.05em; }
+  #flash { position: absolute; left: 50%; top: 18vh; transform: translateX(-50%); font-size: clamp(20px, 3vw, 34px); letter-spacing: 0.2em; opacity: 0; transition: opacity 0.4s; text-transform: uppercase; }
+  #flash.show { opacity: 1; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud">
+  <div id="timing">
+    <div class="label">Lap <span id="lap">1</span></div>
+    <div class="clock" id="clock">0:00.000</div>
+    <div class="best" id="best">Best: none</div>
+  </div>
+  <div id="speed">
+    <div class="value" id="kmh">0</div>
+    <div class="unit">KM/H</div>
+  </div>
+  <div id="flash"></div>
+  <div id="help">W throttle, S brake and reverse, A and D steer, Space handbrake, R reset</div>
+</div>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
